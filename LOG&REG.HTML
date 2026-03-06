@@ -1,0 +1,240 @@
+<?php
+
+$message = "";
+
+// DATABASE CONNECTION
+$conn = new mysqli("localhost","root","","register");
+
+if($conn->connect_error){
+die("Connection failed: ".$conn->connect_error);
+}
+
+// REGISTER
+if(isset($_POST['register'])){
+
+$username = $_POST['Username'];
+$email = $_POST['E_mail'];
+$password = $_POST['Password'];
+$confirm = $_POST['Confirm_Password'];
+
+if($password != $confirm){
+$message = "Passwords do not match!";
+}
+else{
+
+$hash = password_hash($password,PASSWORD_DEFAULT);
+
+$sql = "INSERT INTO users1 (Username,Email,Password)
+VALUES ('$username','$email','$hash')";
+
+if($conn->query($sql)){
+$message = "Registration Successful!";
+}else{
+$message = "Error: ".$conn->error;
+}
+
+}
+
+}
+
+// LOGIN
+if(isset($_POST['login'])){
+
+$email = $_POST['E_mail'];
+$password = $_POST['Password'];
+
+$sql = "SELECT * FROM users1 WHERE Email='$email'";
+$result = $conn->query($sql);
+
+if($result->num_rows > 0){
+
+$user = $result->fetch_assoc();
+
+if(password_verify($password,$user['Password'])){
+
+header("Location: home.html");
+exit();
+
+}else{
+$message = "Wrong Password!";
+}
+
+}else{
+$message = "User Not Found!";
+}
+
+}
+
+?>
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Login and Register</title>
+
+<style>
+
+.main{
+background-image:url(about\ back.PNG);
+background-position:center;
+background-size:cover;
+width:100%;
+height:100%;
+position:absolute;
+}
+
+.form-box{
+height:93%;
+width:30%;
+position:relative;
+margin:6% auto;
+background:#fff;
+padding:0px;
+overflow:hidden;
+border-radius:40px;
+border:groove;
+}
+
+.button-box{
+width:180px;
+margin:40px auto;
+position:relative;
+box-shadow:0 0 20px 9px #cf4c181f;
+border-radius:30px;
+}
+
+.toggle-btn{
+padding:10px 20px;
+cursor:pointer;
+background:transparent;
+border:0;
+}
+
+.input-group{
+position:absolute;
+top:140px;
+left:50px;
+width:80%;
+transition:0.5s;
+}
+
+.input-field{
+width:100%;
+padding:8px;
+margin:20px;
+margin-left:-20px;
+border-left:0;
+border-right:0;
+border-top:0;
+border-bottom:1px solid #999;
+outline:none;
+background:transparent;
+}
+
+button{
+width:65%;
+padding:10px;
+margin:15px;
+background-color:rgb(224,191,134);
+border:0;
+border-radius:30px;
+cursor:pointer;
+}
+
+button:hover{
+background:darkred;
+color:white;
+}
+
+span{
+font-size:12px;
+}
+
+#login{
+left:50px;
+}
+
+#register{
+left:450px;
+}
+
+.message{
+text-align:center;
+color:green;
+font-weight:bold;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="main">
+
+<div class="form-box">
+
+<div class="button-box">
+<button type="button" class="toggle-btn" onclick="login()">Login</button>
+<button type="button" class="toggle-btn" onclick="register()">Register</button>
+</div>
+
+<h3 class="message"><?php echo $message; ?></h3>
+
+<!-- LOGIN FORM -->
+
+<form id="login" class="input-group" method="POST">
+
+<input type="email" class="input-field" placeholder="E-mail" required name="E_mail">
+
+<input type="password" class="input-field" placeholder="Enter Password" required name="Password">
+
+<button type="submit" name="login">Login</button>
+
+</form>
+
+
+<!-- REGISTER FORM -->
+
+<form id="register" class="input-group" method="POST">
+
+<input type="text" class="input-field" placeholder="Username" required name="Username">
+
+<input type="email" class="input-field" placeholder="E-mail" required name="E_mail">
+
+<input type="password" class="input-field" placeholder="Enter Password" required name="Password">
+
+<input type="password" class="input-field" placeholder="Confirm Password" required name="Confirm_Password">
+
+<button type="submit" name="register">Register</button>
+
+</form>
+
+</div>
+
+</div>
+
+<script>
+
+var x=document.getElementById("login");
+var y=document.getElementById("register");
+
+function register(){
+x.style.left="-400px";
+y.style.left="50px";
+}
+
+function login(){
+x.style.left="50px";
+y.style.left="450px";
+}
+
+</script>
+
+</body>
+</html>

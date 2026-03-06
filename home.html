@@ -1,0 +1,484 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopSphere</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="navbar">
+
+        <!-- 1. Search Icon -->
+        <div class="nav-item search-container">
+            <div class="search-icon" onclick="toggleSearch()">🔍</div>
+            <input type="text" class="search-input" placeholder="Search...">
+        </div>
+
+        <!-- 2. Smartwatch Category -->
+        <div class="nav-item category-container">
+            <div class="category" onclick="toggleDropdown('smartwatch-dropdown')">Smartwatch ⬇</div>
+            <div class="dropdown" id="smartwatch-dropdown">
+                <a href="#">Apple Watch</a>
+                <a href="#">Samsung Watch</a>
+                <a href="#">Fitbit</a>
+            </div>
+        </div>
+
+        <!-- 3. Home -->
+        <div class="nav-item"><a href="#">Home</a></div>
+
+        <!-- 4. Logo -->
+        <div class="image">
+    <img src="image1 (2).png" alt="Product Image">
+</div>
+
+        <!-- 5. Accessories -->
+        <div class="nav-item category-container">
+            <div class="category" onclick="toggleDropdown('accessories-dropdown')">Accessories ⬇</div>
+            <div class="dropdown" id="accessories-dropdown">
+                <a href="#">Phone Case</a>
+                <a href="#">Headphones</a>
+                <a href="#">Chargers</a>
+            </div>
+        </div>
+
+        <!-- 6. Ramdan Sale -->
+        <div class="nav-item"><a href="#">Ramdan Sale</a></div>
+
+        <!-- 7. Login/Register -->
+        <div class="nav-item"><a href="logR.html">Login / Register</a></div>
+        <div class="nav-item">
+    <a href="cart.html" class="cart-link">
+        <img src="cart.png" alt="Cart" class="cart-icon">
+        icon
+        
+    </a>
+</div>
+</div>
+</header>
+
+<!-- Hero Video -->
+<!-- Hero Video -->
+<section class="hero">
+    <video autoplay muted loop class="hero-video">
+        <source src="video.mp4" type="video/mp4">
+    </video>
+    
+    <!-- Overlay Dark Layer -->
+    <div class="overlay"></div>
+    
+    <!-- Hero Text -->
+    <div class="hero-text">
+        <h1>Welcome to ShopSphere</h1>
+        <p>Discover the latest Smartwatches & Accessories</p>
+        <a href="#" class="btn">Shop Now</a>
+    </div>
+    </section>
+    <section class="filter-buttons">
+    <!-- Price Button -->
+    <div class="filter-btn-container">
+        <button class="filter-btn" onclick="toggleFilter('price-dropdown')">Price ⬇</button>
+        <div class="filter-dropdown" id="price-dropdown">
+            <a href="#"><span class="icon">💲</span> Low to High</a>
+            <a href="#"><span class="icon">💲</span> High to Low</a>
+            <a href="#"><span class="icon">💲</span> Custom Range</a>
+        </div>
+    </div>
+
+    <!-- Color Button -->
+    <div class="filter-btn-container">
+        <button class="filter-btn" onclick="toggleFilter('color-dropdown')">Color ⬇</button>
+        <div class="filter-dropdown" id="color-dropdown">
+            <a href="#"><span class="icon">🎨</span> Black</a>
+            <a href="#"><span class="icon">🎨</span> Silver</a>
+            <a href="#"><span class="icon">🎨</span> Gold</a>
+        </div>
+    </div>
+
+    <!-- Choose Products Button -->
+    <div class="filter-btn-container">
+        <button class="filter-btn" onclick="toggleFilter('products-dropdown')">Choose Products ⬇</button>
+        <div class="filter-dropdown" id="products-dropdown">
+            <a href="#"><span class="icon">📦</span> Smartwatch</a>
+            <a href="#"><span class="icon">📦</span> Headphones</a>
+            <a href="#"><span class="icon">📦</span> Chargers</a>
+        </div>
+    </div>
+
+    <!-- More Filters Button -->
+    <div class="filter-btn-container">
+        <button class="filter-btn" onclick="toggleFilter('more-dropdown')">More Filters ⬇</button>
+        <div class="filter-dropdown" id="more-dropdown">
+            <a href="#"><span class="icon">⚙️</span> Brand</a>
+            <a href="#"><span class="icon">⚙️</span> Size</a>
+            <a href="#"><span class="icon">⚙️</span> Ratings</a>
+        </div>
+    </div>
+</section>
+</section>
+<section class="product-section">
+
+<!-- Product 1 -->
+<div class="product-box">
+<img src="image 1.jpg">
+<h3>Nova Chic</h3>
+<p class="description">Elegant stylish watch for girls.</p>
+<p class="price">$120</p>
+
+<div class="product-buttons">
+<a href="LunaGlow product.html" class="view-btn">View Details</a>
+<button class="cart-btn">Add to Cart</button>
+</div>
+</div>
+
+<!-- Product 2 -->
+<div class="product-box">
+<img src="image2.jpg">
+<h3>Luxury Gold</h3>
+<p class="description">Premium golden watch design.</p>
+<p class="price">$140</p>
+
+<div class="product-buttons">
+<a href="product2.html" class="view-btn">View Details</a>
+<button class="cart-btn">Add to Cart</button>
+</div>
+</div>
+
+<!-- Product 3 -->
+<div class="product-box">
+<img src="image3.jpg">
+<h3>Classic Silver</h3>
+<p class="description">Simple and elegant silver watch.</p>
+<p class="price">$110</p>
+
+<div class="product-buttons">
+<a href="product3.html" class="view-btn">View Details</a>
+<button class="cart-btn">Add to Cart</button>
+</div>
+</div>
+
+<!-- Product 4 -->
+<div class="product-box">
+<img src="image4.jpg">
+<h3>Modern Style</h3>
+<p class="description">Trendy watch for everyday use.</p>
+<p class="price">$150</p>
+
+<div class="product-buttons">
+<a href="product4.html" class="view-btn">View Details</a>
+<button class="cart-btn">Add to Cart</button>
+</div>
+</div>
+
+<!-- Product 5 -->
+<div class="product-box">
+<img src="image5.jpg">
+<h3>Rose Gold</h3>
+<p class="description">Beautiful rose gold watch.</p>
+<p class="price">$160</p>
+
+<div class="product-buttons">
+<a href="product5.html" class="view-btn">View Details</a>
+<button class="cart-btn">Add to Cart</button>
+</div>
+</div>
+
+<!-- Product 6 -->
+<div class="product-box">
+<img src="image6.jpg">
+<h3>Smart Watch</h3>
+<p class="description">Smart features stylish watch.</p>
+<p class="price">$180</p>
+
+<div class="product-buttons">
+<a href="product6.html" class="view-btn">View Details</a>
+<button class="cart-btn">Add to Cart</button>
+</div>
+</div>
+
+<!-- Product 7 -->
+<div class="product-box">
+<img src="image7.jpg">
+<h3>Black Edition</h3>
+<p class="description">Premium black design watch.</p>
+<p class="price">$170</p>
+
+<div class="product-buttons">
+<a href="product7.html" class="view-btn">View Details</a>
+<button class="cart-btn">Add to Cart</button>
+</div>
+</div>
+
+<!-- Product 8 -->
+<div class="product-box">
+<img src="image8.jpg">
+<h3>Diamond Style</h3>
+<p class="description">Luxury diamond style watch.</p>
+<p class="price">$200</p>
+
+<div class="product-buttons">
+<a href="product8.html" class="view-btn">View Details</a>
+<button class="cart-btn">Add to Cart</button>
+</div>
+</div>
+
+<!-- Product 9 -->
+<div class="product-box">
+<img src="image9.jpg">
+<h3>Elegant Lady</h3>
+<p class="description">Perfect watch for women.</p>
+<p class="price">$135</p>
+
+<div class="product-buttons">
+<a href="product9.html" class="view-btn">View Details</a>
+<button class="cart-btn">Add to Cart</button>
+</div>
+</div>
+
+<!-- Product 10 -->
+<div class="product-box">
+<img src="image 10.jpg">
+<h3>Luxury Time</h3>
+<p class="description">Stylish premium watch.</p>
+<p class="price">$210</p>
+
+<div class="product-buttons">
+<a href="product10.html" class="view-btn">View Details</a>
+<button class="cart-btn">Add to Cart</button>
+</div>
+</div>
+
+<!-- Product 11 -->
+<div class="product-box">
+<img src="image11.jpg">
+<h3>Royal Style</h3>
+<p class="description">Royal elegant watch design.</p>
+<p class="price">$175</p>
+
+<div class="product-buttons">
+<a href="product11.html" class="view-btn">View Details</a>
+<button class="cart-btn">Add to Cart</button>
+</div>
+</div>
+
+<!-- Product 12 -->
+<div class="product-box">
+<img src="image12.jpg">
+<h3>Classic Lady</h3>
+<p class="description">Beautiful everyday watch.</p>
+<p class="price">$125</p>
+
+<div class="product-buttons">
+<a href="product12.html" class="view-btn">View Details</a>
+<button class="cart-btn">Add to Cart</button>
+</div>
+</div>
+
+</section>
+
+<!-- Customer Reviews -->
+<section class="reviews-section">
+    <h2 class="reviews-title">Customer Reviews</h2>
+
+    <div class="reviews-wrapper">
+        <button class="nav-btn left-btn">&#10094;</button>
+
+        <div class="reviews-container" id="reviewSlider">
+
+            <!-- Review 1 -->
+            <div class="review-box">
+                <p>"Absolutely love the quality! The design is elegant and premium."</p>
+                <div class="customer-info">
+                    <img src="profile.jpg" alt="Sarah Johnson">
+                    <div>
+                        <h4>Sarah Johnson</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="review-box">
+                <p>"Amazing design and very comfortable to wear. Totally worth it."</p>
+                <div class="customer-info">
+                    <img src="profile1.jpg" alt="Daniel Smith">
+                    <div>
+                        <h4>Daniel Smith</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="review-box">
+                <p>"Battery life is incredible. I highly recommend this brand."</p>
+                <div class="customer-info">
+                    <img src="profile2.jpg" alt="Emily Brown">
+                    <div>
+                        <h4>Emily Brown</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 4 -->
+            <div class="review-box">
+                <p>"Elegant and stylish. Everyone keeps asking where I bought it!"</p>
+                <div class="customer-info">
+                    <img src="profile3.jpg" alt="Michael Lee">
+                    <div>
+                        <h4>Michael Lee</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 5 -->
+            <div class="review-box">
+                <p>"Great value for money. Packaging was beautiful and premium."</p>
+                <div class="customer-info">
+                    <img src="profile4.jpg" alt="Olivia Davis">
+                    <div>
+                        <h4>Olivia Davis</h4>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <button class="nav-btn right-btn">&#10095;</button>
+    </div>
+</section>
+<footer class="site-footer">
+    <div class="footer-container">
+        <!-- Branding / Logo -->
+        <div class="footer-brand">
+            <h2>ShopSphere</h2>
+            <p>Discover Premium Smartwatches & Accessories</p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Shop</a></li>
+                <li><a href="#">Accessories</a></li>
+                <li><a href="#">About Us</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">FAQ</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="footer-contact">
+            <h3>Contact Info</h3>
+            <p>Email: info@shopsphere.com</p>
+            <p>Phone: +1 234 567 890</p>
+            <p>Address: 123 Brand Street, New York, USA</p>
+            <p>Website: www.shopsphere.com</p>
+        </div>
+
+        <!-- Social Media -->
+        <div class="footer-social">
+            <h3>Follow Us</h3>
+            <div class="social-icons">
+                <a href="#" target="_blank"><img src="facebook.jpg" alt="Facebook"></a>
+                <a href="#" target="_blank"><img src="twitter.png" alt="Twitter"></a>
+                <a href="#" target="_blank"><img src="insta.jpg" alt="Instagram"></a>
+                <a href="#" target="_blank"><img src="linkdin.jpg" alt="LinkedIn"></a>
+                <a href="#" target="_blank"><img src="youtoub.png" alt="YouTube"></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 ShopSphere. All rights reserved.</p>
+    </div>
+</footer>
+<!-- SCRIPTS -->
+<script>
+// -----------------------------
+// NAVBAR SCROLL EFFECT & PREMIUM SECTION ANIMATION
+// -----------------------------
+window.addEventListener('scroll', function() {
+    const navbar = document.querySelector('.navbar');
+    if(navbar){
+        navbar.style.borderRadius = window.scrollY > 50 ? '30px' : '0';
+        navbar.style.background = window.scrollY > 50 ? 'rgba(0,0,0,0.9)' : 'rgba(0,0,0,0.8)';
+    }
+
+    const section = document.getElementById("premiumSection");
+    if(section){
+        const sectionTop = section.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.2;
+        if(sectionTop < screenPosition) section.classList.add("active");
+    }
+});
+
+// -----------------------------
+// SEARCH TOGGLE
+// -----------------------------
+function toggleSearch(){
+    const searchInput = document.querySelector(".search-input");
+    if(searchInput) searchInput.classList.toggle("active");
+}
+
+// -----------------------------
+// DROPDOWN TOGGLE
+// -----------------------------
+function toggleDropdown(id){
+    const dropdown = document.getElementById(id);
+    if(dropdown){
+        dropdown.style.display = dropdown.style.display === "flex" ? "none" : "flex";
+    }
+}
+
+// -----------------------------
+// FILTER TOGGLE
+// -----------------------------
+function toggleFilter(id){
+    const dropdown = document.getElementById(id);
+    const allDropdowns = document.querySelectorAll('.filter-dropdown');
+    allDropdowns.forEach(d => {
+        if(d !== dropdown) d.style.display = 'none';
+    });
+    if(dropdown){
+        dropdown.style.display = dropdown.style.display === 'flex' ? 'none' : 'flex';
+    }
+}
+
+// -----------------------------
+// REVIEW SLIDER
+// -----------------------------
+document.addEventListener("DOMContentLoaded", function(){
+    const slider = document.getElementById("reviewSlider");
+    const leftBtn = document.querySelector(".left-btn");
+    const rightBtn = document.querySelector(".right-btn");
+
+    if(slider && leftBtn && rightBtn){
+        // Manual scroll
+        rightBtn.addEventListener("click", () => {
+            slider.scrollBy({ left: 360, behavior:"smooth" });
+        });
+        leftBtn.addEventListener("click", () => {
+            slider.scrollBy({ left: -360, behavior:"smooth" });
+        });
+
+        // Auto slide every 5 seconds
+        setInterval(() => {
+            if(slider.scrollLeft + slider.offsetWidth >= slider.scrollWidth){
+                slider.scrollTo({ left:0, behavior:"smooth" });
+            } else {
+                slider.scrollBy({ left:360, behavior:"smooth" });
+            }
+        }, 5000);
+    }
+});
+</script>
+</body>
+</html>

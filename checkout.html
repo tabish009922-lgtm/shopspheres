@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - ShopSphere</title>
+<style>
+body{font-family:Arial,sans-serif; background:#f4f4f4; margin:0; padding:0;}
+.checkout-container{max-width:600px; margin:50px auto; background:#fff; padding:30px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.1);}
+h2{text-align:center;margin-bottom:20px;color:#333;}
+.cart-summary{background:#f9f9f9; padding:15px; margin-bottom:20px; border-radius:5px; border:1px solid #ddd; white-space:pre-line;}
+.cart-summary p{margin:5px 0;}
+form input, form textarea, form button{width:100%; margin-bottom:15px; padding:12px 15px; border-radius:5px; border:1px solid #ccc; font-size:16px;}
+form textarea{resize:vertical; min-height:80px;}
+form button{background:#ff6600; color:#fff; border:none; font-size:18px; cursor:pointer; transition:0.3s;}
+form button:hover{background:#e65c00;}
+</style>
+</head>
+<body>
+
+<div class="checkout-container">
+<h2>Checkout</h2>
+
+<div class="cart-summary" id="cart-summary">
+    <h3>Your Cart</h3>
+    <p id="cart-items">Loading...</p>
+    <p><strong>Total: $<span id="cart-total">0</span></strong></p>
+</div>
+
+<form id="checkout-form" action="order.php" method="POST">
+    <input type="text" name="customer_name" placeholder="Name" required>
+    <input type="email" name="customer_email" placeholder="Email" required>
+    <textarea name="customer_address" placeholder="Address" required></textarea>
+    <input type="hidden" name="cart" id="cart-json">
+    <button type="submit">Confirm Order</button>
+</form>
+</div>
+
+<script>
+const cartInput = document.getElementById('cart-json');
+const cartItemsEl = document.getElementById('cart-items');
+const cartTotalEl = document.getElementById('cart-total');
+
+// Get cart from localStorage
+let cart = JSON.parse(localStorage.getItem('cart') || "[]");
+
+// Display cart
+if(cart.length === 0){
+    cartItemsEl.innerText = "Your cart is empty!";
+    cartTotalEl.innerText = "0";
+}else{
+    let text = "";
+    let total = 0;
+    cart.forEach(item=>{
+        text += `${item.name} x ${item.quantity} - $${(item.price*item.quantity).toFixed(2)}\n`;
+        total += item.price*item.quantity;
+    });
+    cartItemsEl.innerText = text;
+    cartTotalEl.innerText = total.toFixed(2);
+}
+
+// On form submit
+document.getElementById('checkout-form').addEventListener('submit', function(e){
+    cart = JSON.parse(localStorage.getItem('cart') || "[]");
+    if(cart.length === 0){
+        e.preventDefault();
+        alert("Your cart is empty!");
+        return false;
+    }
+    cartInput.value = JSON.stringify(cart); // Hidden input me set karo
+});
+</script>
+
+</body>
+</html>
